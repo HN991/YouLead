@@ -15,11 +15,11 @@ $config = [
         'request' => [
             // !!! insert a secret key in the following (if it is empty) - this is required by cookie validation
             'cookieValidationKey' => 'ZyJ4oNhQGH1S-_rQX2TN94UmPTHnKbxF',
-            'csrfParam' => '_csrf-backend',
+            /* 'csrfParam' => '_csrf-backend',
             'csrfCookie' => [
                 'httpOnly' => true,
                 'secure' => true
-            ]
+            ] */
         ],
         'cache' => [
             'class' => 'yii\web\Cookie',

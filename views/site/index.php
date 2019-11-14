@@ -4,9 +4,6 @@
 
 $this->title = 'Youlead Mentoring Platform';
 
-if (Yii::$app->user->isGuest) {
-    return;
-}
 ?>
 <div class="site-index">
 
