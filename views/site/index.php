@@ -2,10 +2,9 @@
 
 /* @var $this yii\web\View */
 
-$this->title = 'My Yii Application';
+$this->title = 'Youlead Mentoring Platform';
 
 if (Yii::$app->user->isGuest) {
-    header('location: index.php?r=user/security/login');
     return;
 }
 ?>

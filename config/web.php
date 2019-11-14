@@ -4,7 +4,7 @@ $params = require __DIR__ . '/params.php';
 $db = require __DIR__ . '/db.php';
 
 $config = [
-    'id' => 'basic',
+    'id' => 'youlead-mentoring',
     'basePath' => dirname(__DIR__),
     'bootstrap' => ['log'],
     'aliases' => [
@@ -15,9 +15,16 @@ $config = [
         'request' => [
             // !!! insert a secret key in the following (if it is empty) - this is required by cookie validation
             'cookieValidationKey' => 'ZyJ4oNhQGH1S-_rQX2TN94UmPTHnKbxF',
+            'csrfParam' => '_csrf-backend',
+            'csrfCookie' => [
+                'httpOnly' => true,
+                'secure' => true
+            ]
         ],
         'cache' => [
-            'class' => 'yii\caching\FileCache',
+            'class' => 'yii\web\Cookie',
+            'httpOnly' => true,
+            'secure' => true
         ],
         'user' => [
             'identityClass' => 'Da\User\Model\User',
@@ -47,14 +54,12 @@ $config = [
             ],
         ],
         'db' => $db,
-        /*
         'urlManager' => [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
             ],
         ],
-        */
     ],
     'modules' => [
         'user' => [
