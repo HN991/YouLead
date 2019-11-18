@@ -9,6 +9,8 @@ use yii\bootstrap\Nav;
 use yii\bootstrap\NavBar;
 use yii\widgets\Breadcrumbs;
 use app\assets\AppAsset;
+use app\models\User;
+use Da\User\Model\Profile;
 
 AppAsset::register($this);
 ?>
@@ -24,7 +26,16 @@ AppAsset::register($this);
     <?php $this->head() ?>
 </head>
 <body>
-<?php $this->beginBody() ?>
+<?php $this->beginBody(); ?>
+
+<?php 
+
+$user = false;
+if (Yii::$app->user){
+    $user = User::findOne(Yii::$app->user->id);
+    if ($user) $profile = Profile::findOne(['user_id' => $user->id]);
+}
+?>
 
 <div class="wrap">
     <?php
@@ -35,26 +46,41 @@ AppAsset::register($this);
             'class' => 'navbar-inverse navbar-fixed-top',
         ],
     ]);
-    
-    $menuItems = [
-        ['label' => 'Mentor', 'url' => ['/mentor']],
-        ['label' => 'Mentee', 'url' => ['/mentee']],
-        ['label' => 'Connection', 'url' => ['/connection']],
-        //['label' => 'About', 'url' => ['/site/about']],
-        //['label' => 'Contact', 'url' => ['/site/contact']],
-    ];
 
-    if (Yii::$app->user->isGuest) {
-        $menuItems = [['label' => 'Login', 'url' => ['/site/login']]];
-    } else {
-        $menuItems[] = '<li>'
+    $menuItems = [];
+    if (!Yii::$app->user->isGuest) {
+    
+        $menuItems = [
+            ['label' => 'Mentor', 'url' => ['/mentor']],
+            ['label' => 'Mentee', 'url' => ['/mentee']],
+            ['label' => 'Connection', 'url' => ['/connection']],
+            //['label' => 'About', 'url' => ['/site/about']],
+            //['label' => 'Contact', 'url' => ['/site/contact']],
+        ];
+
+        $usermenu = [
+            'label' => (isset($profile) && $profile->name)? $profile->name : $user->username,
+            'options' => [],
+            'items' => []
+        ];
+
+        $usermenu['items'] = [
+            ['label'=>'Account settings', 'url'=>['/user/settings/account']],
+            ['label'=>'Management', 'url'=>['/user/admin'], 'visible' => Yii::$app->user->can("admin")],       
+            ['label'=>'Logout', 'url'=>['/user/security/logout'], 'linkOptions' => ['data-method' => 'post']],
+            //['label'=>'Registration', 'url'=>['/user-management/auth/registration']],
+        ];
+
+        $menuItems[] = $usermenu;
+
+        /* $menuItems[] = '<li>'
             . Html::beginForm(['/site/logout'], 'post')
             . Html::submitButton(
                 'Logout (' . Yii::$app->user->identity->username . ')',
                 ['class' => 'btn btn-link logout']
             )
             . Html::endForm()
-            . '</li>';
+            . '</li>'; */
     }
     
     echo Nav::widget([
