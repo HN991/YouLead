@@ -65,7 +65,7 @@ if (Yii::$app->user){
         ];
 
         $usermenu['items'] = [
-            ['label'=>'Account settings', 'url'=>['/user/settings/account']],
+            ['label'=>'Profile settings', 'url'=>['/user/settings/account']],
             ['label'=>'Management', 'url'=>['/user/admin'], 'visible' => Yii::$app->user->can("admin")],       
             ['label'=>'Logout', 'url'=>['/user/security/logout'], 'linkOptions' => ['data-method' => 'post']],
             //['label'=>'Registration', 'url'=>['/user-management/auth/registration']],
