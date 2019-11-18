@@ -17,17 +17,17 @@ $this->title = 'Youlead Mentoring Platform';
             <div class="col-lg-4 text-center">
                 <h2>Mentors</h2>
 
-                <p><a class="btn btn-default" href="index.php?r=mentor/create">Create Mentor &raquo;</a></p>
+                <p><a class="btn btn-default" href="mentor/create">Create Mentor &raquo;</a></p>
             </div>
             <div class="col-lg-4 text-center">
                 <h2>Mentee</h2>
 
-                <p><a class="btn btn-default" href="index.php?r=mentee/create">Create Mentee &raquo;</a></p>
+                <p><a class="btn btn-default" href="mentee/create">Create Mentee &raquo;</a></p>
             </div>
             <div class="col-lg-4 text-center">
                 <h2>Connection</h2>
 
-                <p><a class="btn btn-default" href="index.php?r=connection/create">Create Connection &raquo;</a></p>
+                <p><a class="btn btn-default" href="connection/create">Create Connection &raquo;</a></p>
             </div>
         </div>
 
