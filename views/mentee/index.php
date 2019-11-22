@@ -49,8 +49,9 @@ $this->params['breadcrumbs'][] = $this->title;
                 'label' => 'Currently Mentor',
                 'attribute' => 'id',
                 'value' => function($model){
-                    $ret = [];
-                    if($cons = Connection::findAll(['mentee' => $model->id])){
+                    $cons = Connection::findAll(['mentee' => $model->id])
+                    if(count($cons) > 0){
+                        $ret = [];
                         foreach ($cons as $key => $value) {
                             $ret[] = Mentor::findOne(['id' => $value->mentor])->name;
                         }
