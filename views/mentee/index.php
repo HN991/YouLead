@@ -49,7 +49,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 'label' => 'Currently Mentor',
                 'attribute' => 'id',
                 'value' => function($model){
-                    $cons = Connection::findAll(['mentee' => $model->id])
+                    $cons = Connection::findAll(['mentee' => $model->id]);
                     if(count($cons) > 0){
                         $ret = [];
                         foreach ($cons as $key => $value) {
