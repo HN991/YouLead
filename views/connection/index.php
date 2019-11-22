@@ -33,13 +33,19 @@ $this->params['breadcrumbs'][] = $this->title;
             //'id',
             [
                 'attribute' => 'mentor',
-                'value' => function($model){ 
-                    return Mentor::findOne(['id' => $model->mentor])->name;
+                'value' => function($model){
+                    if($m = Mentor::findOne(['id' => $model->mentor])){
+                        return $m->name;
+                    }
+                    return 'N/A';
                 }
             ],[
                 'attribute' => 'mentee',
-                'value' => function($model){ 
-                    return Mentee::findOne(['id' => $model->mentee])->name;
+                'value' => function($model){
+                    if($m = Mentee::findOne(['id' => $model->mentee])){
+                        return $m->name;
+                    }
+                    return 'N/A';
                 }
             ],
             'status',
