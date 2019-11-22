@@ -2,6 +2,7 @@
 
 namespace app\controllers;
 
+use app\models\Connection;
 use Yii;
 use app\models\Mentee;
 use app\models\MenteeSearch;
@@ -104,7 +105,12 @@ class MenteeController extends Controller
      */
     public function actionDelete($id)
     {
-        $this->findModel($id)->delete();
+        if(Connection::findOne(['mentee' => $id])){
+            Yii::$app->session->setFlash('error','Mentee is connected with a mentor. Unable to delete mentee record');
+
+        }else{
+            $this->findModel($id)->delete();
+        }
 
         return $this->redirect(['index']);
     }
