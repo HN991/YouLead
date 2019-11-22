@@ -31,6 +31,7 @@ $this->params['breadcrumbs'][] = $this->title;
         'attributes' => [
             'id',
             'name',
+            'gender',
             'details:ntext',
             'interest:ntext',
             [
@@ -56,10 +57,15 @@ $this->params['breadcrumbs'][] = $this->title;
             'email:email',
             'phone',
             [
-                'label'=>'Prefer to meet mentee physically',
+                'label'=>'Meeting Preference',
                 'attribute' => 'meet_mentee',
-                'value' => function($model){ 
-                    return $model->meet_mentee == 1 ? 'Yes' : 'No';
+                'value' => function($model){
+                        $m = 'Not Specified';
+                        switch ($model->meet_mentee){
+                            case 2: $m = 'Remote';break;
+                            case 1: $m = 'In person';break;
+                        }
+                        return $m;
                 }
             ], 
             [

@@ -22,7 +22,11 @@ use yii\widgets\ActiveForm;
         <div class="col-xs-4">
         <?= $form->field($model, 'age')->textInput() ?>
         </div>
-
+        <div class="col-xs-4">
+            <label>Gender</label>
+            <?= $form->field($model, 'gender')->radio(['label' => 'Male', 'value' => 'Male', 'uncheck' => !($model->gender == 'MALE')]) ?>
+            <?= $form->field($model, 'gender')->radio(['label' => 'Female', 'value' => 'Female', 'uncheck' => !($model->gender == 'FEMALE')]) ?>
+        </div>
         <div class="col-xs-4">
         <?= $form->field($model, 'email')->textInput(['maxlength' => true]) ?>
         </div>
@@ -69,6 +73,17 @@ use yii\widgets\ActiveForm;
                 </div>
             </div>
         </div>
+
+        <div class="col-xs-6">
+            <?= $form->field($model, 'about_business')->textarea(['rows' => 3]) ?>
+        </div>
+        <div class="col-xs-6">
+            <?= $form->field($model, 'help_with')->textarea(['rows' => 3]) ?>
+        </div>
+        <div class="col-xs-6">
+            <?= $form->field($model, 'special_requests')->textarea(['rows' => 3]) ?>
+        </div>
+
 
         <div class="col-xs-12">
         <?= $form->field($model, 'blocked')->checkbox() ?>

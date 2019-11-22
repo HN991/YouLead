@@ -23,6 +23,10 @@ use Yii;
  * @property int $blocked
  * @property string $created_at
  * @property string $updated_at
+ * @property string $about_business
+ * @property string $help_with
+ * @property string $special_requests
+ * @property string $gender
  */
 class Mentee extends \yii\db\ActiveRecord
 {
@@ -42,11 +46,12 @@ class Mentee extends \yii\db\ActiveRecord
         return [
             [['name', 'age', 'nic', 'address', 'phone'], 'required'],
             [['age', 'employees_count', 'blocked'], 'integer'],
-            [['address'], 'string'],
+            [['address', 'about_business', 'help_with', 'special_requests'], 'string'],
             [['created_at', 'updated_at'], 'safe'],
             [['name', 'fb', 'ln', 'tw', 'email'], 'string', 'max' => 250],
             [['nic', 'pv', 'company'], 'string', 'max' => 255],
             [['phone'], 'string', 'max' => 12],
+            [['gender'], 'string', 'max' => 15],
         ];
     }
 
@@ -72,6 +77,10 @@ class Mentee extends \yii\db\ActiveRecord
             'blocked' => 'Blocked',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',
+            'about_business' => 'About Business',
+            'help_with' => 'Help With',
+            'special_requests' => 'Special Requests',
+            'gender' => 'Gender',
         ];
     }
 }

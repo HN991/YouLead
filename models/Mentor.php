@@ -26,6 +26,7 @@ use Yii;
  * @property int $blocked
  * @property string $created_at
  * @property string $updated_at
+ * @property string $gender
  */
 class Mentor extends \yii\db\ActiveRecord
 {
@@ -60,7 +61,7 @@ class Mentor extends \yii\db\ActiveRecord
         return [
             'id' => 'ID',
             'name' => 'Name',
-            'details' => 'Details',
+            'details' => 'Mentee background & expertise',
             'interest' => 'Interest',
             'available_mon' => 'Mon',
             'available_tue' => 'Tue',
@@ -77,6 +78,7 @@ class Mentor extends \yii\db\ActiveRecord
             'blocked' => 'Blocked',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',
+            'gender' => 'Gender',
         ];
     }
 }

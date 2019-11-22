@@ -31,6 +31,7 @@ $this->params['breadcrumbs'][] = $this->title;
         'attributes' => [
             'id',
             'name',
+            'gender',
             'age',
             'address:ntext',
             'nic',
@@ -42,6 +43,9 @@ $this->params['breadcrumbs'][] = $this->title;
             'tw',
             'email:email',
             'phone',
+            'about_business:ntext',
+            'help_with:ntext',
+            'special_requests:ntext',
             [
                 'attribute' => 'blocked',
                 'value' => function($model){ 

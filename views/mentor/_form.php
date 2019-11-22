@@ -65,6 +65,12 @@ use kartik\time\TimePicker;
         </div>
 
         <div class="col-xs-6">
+            <label>Gender</label>
+            <?= $form->field($model, 'gender')->radio(['label' => 'Male', 'value' => 'Male', 'uncheck' => !($model->gender == 'MALE')]) ?>
+            <?= $form->field($model, 'gender')->radio(['label' => 'Female', 'value' => 'Female', 'uncheck' => !($model->gender == 'FEMALE')]) ?>
+        </div>
+
+        <div class="col-xs-6">
         <?= $form->field($model, 'email')->textInput(['maxlength' => true]) ?>
         </div>
         <div class="col-xs-6">
@@ -72,7 +78,10 @@ use kartik\time\TimePicker;
         </div>
 
         <div class="col-xs-12">
-        <?= $form->field($model, 'meet_mentee')->checkbox(['label'=>'Prefer to meet mentee physically']) ?>
+        <?= $form->field($model, 'meet_mentee')->dropDownList([
+                '1'=>'Prefer to meet mentee physically',
+                '2'=>'Prefer to meet mentee remotely'
+        ]) ?>
         </div>
 
         <div class="col-xs-6">
