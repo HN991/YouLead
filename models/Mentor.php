@@ -61,7 +61,7 @@ class Mentor extends \yii\db\ActiveRecord
         return [
             'id' => 'ID',
             'name' => 'Name',
-            'details' => 'Mentee background & expertise',
+            'details' => 'Mentor background and experience',
             'interest' => 'Interest',
             'available_mon' => 'Mon',
             'available_tue' => 'Tue',
