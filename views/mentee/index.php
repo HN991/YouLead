@@ -50,11 +50,13 @@ $this->params['breadcrumbs'][] = $this->title;
                 'attribute' => 'id',
                 'value' => function($model){
                     $ret = [];
-                    $cons = Connection::findAll(['mentee' => $model->id]);
-                    foreach ($cons as $key => $value) {
-                        $ret[] = Mentor::findOne(['id' => $value->mentor])->name;
+                    if($cons = Connection::findAll(['mentee' => $model->id])){
+                        foreach ($cons as $key => $value) {
+                            $ret[] = Mentor::findOne(['id' => $value->mentor])->name;
+                        }
+                        return implode(", ", $ret);
                     }
-                    return implode(", ", $ret);
+                    return 'N/A';
                 }
             ],
             [
