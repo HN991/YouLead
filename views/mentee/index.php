@@ -53,7 +53,9 @@ $this->params['breadcrumbs'][] = $this->title;
                     if(count($cons) > 0){
                         $ret = [];
                         foreach ($cons as $key => $value) {
-                            $ret[] = Mentor::findOne(['id' => $value->mentor])->name;
+                            if($m = Mentor::findOne(['id' => $value->mentor])){
+                                $ret[] = $m->name;
+                            }
                         }
                         return implode(", ", $ret);
                     }
