@@ -44,12 +44,12 @@ class Mentor extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['name', 'available_start', 'available_end', 'email', 'phone'], 'required'],
             [['details', 'interest'], 'string'],
             [['available_mon', 'available_tue', 'available_wed', 'available_thu', 'available_fri', 'available_sat', 'available_sun', 'meet_mentee', 'blocked'], 'integer'],
             [['created_at', 'updated_at'], 'safe'],
             [['name', 'available_start', 'available_end', 'email'], 'string', 'max' => 250],
             [['phone'], 'string', 'max' => 12],
+            [['gender'], 'string', 'max' => 15],
         ];
     }
 
@@ -61,20 +61,20 @@ class Mentor extends \yii\db\ActiveRecord
         return [
             'id' => 'ID',
             'name' => 'Name',
-            'details' => 'Mentor background and experience',
+            'details' => 'Details',
             'interest' => 'Interest',
-            'available_mon' => 'Mon',
-            'available_tue' => 'Tue',
-            'available_wed' => 'Wed',
-            'available_thu' => 'Thu',
-            'available_fri' => 'Fri',
-            'available_sat' => 'Sat',
-            'available_sun' => 'Sun',
-            'available_start' => 'Start',
-            'available_end' => 'End',
+            'available_mon' => 'Available Mon',
+            'available_tue' => 'Available Tue',
+            'available_wed' => 'Available Wed',
+            'available_thu' => 'Available Thu',
+            'available_fri' => 'Available Fri',
+            'available_sat' => 'Available Sat',
+            'available_sun' => 'Available Sun',
+            'available_start' => 'Available Start',
+            'available_end' => 'Available End',
             'email' => 'Email',
             'phone' => 'Phone',
-            'meet_mentee' => 'Prefer to meet mentee physically',
+            'meet_mentee' => 'Meet Mentee',
             'blocked' => 'Blocked',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',
