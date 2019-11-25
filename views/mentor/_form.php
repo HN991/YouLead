@@ -65,9 +65,7 @@ use kartik\time\TimePicker;
         </div>
 
         <div class="col-xs-6">
-            <label>Gender</label>
             <?= $form->field($model, 'gender')->radioList(['Male' => 'Male',  'Female' => 'Female'], ['uncheck' => !($model->gender == 'Male')]) ?>
-           
         </div>
 
         <div class="col-xs-6">
