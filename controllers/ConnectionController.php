@@ -78,35 +78,35 @@ class ConnectionController extends Controller
             $user = User::findOne(Yii::$app->user->id);
             $message = <<<EOM
 New Connection Made:
-<ul>
-    <li>Mentor: {$mentor->name} | {$mentor->phone} | {$mentor->email}</li>
-    <li>Mentee: {$mentee->name} | {$mentee->phone} | {$mentee->email}</li>
-    <li>Connected On: {$date}</li>
-    <li>Connected By: {$user->id} | {$user->email} | {$user->username}</li>
-</ul>
+    Mentor: {$mentor->name} | {$mentor->phone} | {$mentor->email}
+    Mentee: {$mentee->name} | {$mentee->phone} | {$mentee->email}
+    Connected On: {$date}
+    Connected By: {$user->email} | {$user->username}
+    Status: {$model->status}
+    Remarks: {$model->remark}
 EOM;
-
 
             //create os ticket
             $body = <<<EOS
-{
-    "alert": true,
-    "autorespond": true,
-    "source": "API",
-    "name": "N{$mentor->name} - {$mentee->name}",
-    "email": "api@osticket.com",
-    "phone": "",
-    "subject": "{$mentor->name} - {$mentee->name}",
-    "message": "$message",
-}
+<?xml version="1.0" encoding="UTF-8"?>
+<ticket alert="true" autorespond="true" source="API">
+    <name>{$mentor->name} - {$mentee->name}</name>
+    <email>{$user->email}</email>
+    <subject>{$mentor->name} - {$mentee->name}</subject>
+    <phone></phone>
+    <message type="text/plain"><![CDATA[$message]]></message>
+</ticket>
 EOS;
 
             $client = new Client();
             $request = $client->createRequest()
                 ->setMethod('POST')
-                ->setUrl('/api/tickets.json')
+                ->setUrl('http://youlead.lk/mentoring/tickets/api/tickets.xml')
                 ->setContent($body)
-                ->setHeaders(['X-Api-Key' => '7E5FC7D77B68BF3E74BDFD93B2D3C489'])
+                ->setHeaders([
+                    'X-Api-Key' => '1AC6A3225206A7C44CB41FAA991A290E',
+                    'Content-Type' => 'application/xml'
+                    ])
                 ->send();
             var_dump($request);
 
