@@ -2,9 +2,13 @@
 
 namespace app\controllers;
 
+use app\models\Mentee;
+use app\models\Mentor;
+use app\models\User;
 use Yii;
 use app\models\Connection;
 use app\models\ConnectionSearch;
+use yii\httpclient\Client;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
@@ -67,6 +71,45 @@ class ConnectionController extends Controller
         $model = new Connection();
 
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
+
+            $mentee = Mentee::findOne($model->mentee);
+            $mentor = Mentor::findOne($model->mentor);
+            $date = date('Y-m-d H:i');
+            $user = User::findOne(Yii::$app->user->id);
+            $message = <<<EOM
+New Connection Made:
+<ul>
+    <li>Mentor: {$mentor->name} | {$mentor->phone} | {$mentor->email}</li>
+    <li>Mentee: {$mentee->name} | {$mentee->phone} | {$mentee->email}</li>
+    <li>Connected On: {$date}</li>
+    <li>Connected By: {$user->id} | {$user->email} | {$user->username}</li>
+</ul>
+EOM;
+
+
+            //create os ticket
+            $body = <<<EOS
+{
+    "alert": true,
+    "autorespond": true,
+    "source": "API",
+    "name": "N{$mentor->name} - {$mentee->name}",
+    "email": "api@osticket.com",
+    "phone": "",
+    "subject": "{$mentor->name} - {$mentee->name}",
+    "message": "$message",
+}
+EOS;
+
+            $client = new Client();
+            $request = $client->createRequest()
+                ->setMethod('POST')
+                ->setUrl('/api/tickets.json')
+                ->setContent($body)
+                ->setHeaders(['X-Api-Key' => '7E5FC7D77B68BF3E74BDFD93B2D3C489'])
+                ->send();
+            var_dump($request);
+
             return $this->redirect(['view', 'id' => $model->id]);
         }
 
